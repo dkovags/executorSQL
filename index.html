@@ -267,14 +267,14 @@ setTimeout(caberEntrada, 0);
 // schema próprios. O aluno escolhe a turma e o nome e digita a chave dele; a senha do banco vem do cofre do aluno.
 // Cada comando vai sozinho e é gravado na hora, como no Java.
 const HOST = 'ep-shy-violet-b6f4h26u.c-2.sa-east-1.aws.neon.tech';
-const BANCO = 'escola';
+let BANCO = 'academico';   // banco acadêmico (antes "escola"); enquanto o novo nome não existir, usa o antigo
 // Entrada só com a conta Google. painel_api.entrar_aluno_google confere o token (emissor, aplicativo, validade,
 // e-mail verificado), acha o aluno pelo e-mail cadastrado e devolve a senha do usuário dele no banco, as chaves dos
 // arquivos e as turmas em que está matriculado (professor.matricula). Com uma turma só, o aluno entra direto.
 // O professor (painel_api.verificar_dono) escolhe entrar no schema docente ou na área de um aluno (acessar_aluno).
 // Atualização automática: o GitHub Pages deixa o navegador guardar a página por até 10 minutos. A página confere
 // versao.txt (sem cache) e, se houver versão nova, recarrega por um endereço novo, que o navegador ainda não guardou.
-const VERSAO = '2026-11-25-01';
+const VERSAO = '2026-12-02-01';
 (async () => {
   try {
     const r = await fetch(`versao.txt?t=${Date.now()}`, { cache: 'no-store' });
@@ -393,6 +393,7 @@ async function consultar(query, usuario, senha, params = []) {
   let corpo = null;
   try { corpo = await resposta.json(); } catch (e) { corpo = null; }
   if (!resposta.ok) {
+    if (BANCO === 'academico' && corpo && /database "academico" does not exist/.test(corpo.message || '')) { BANCO = 'escola'; return consultar(query, usuario, senha, params); }
     throw (corpo && corpo.message) ? corpo : { message: `O banco respondeu com o código HTTP ${resposta.status}.` };
   }
   return corpo;
