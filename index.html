@@ -835,14 +835,14 @@ function desenharBotaoGoogle() {
 // Embutido na Área do aluno (kovags.com), o portal repassa o login do Google e a disciplina aberta,
 // para o aluno não entrar duas vezes. Só aceita a mensagem vinda do portal.
 let turmaPreferida = '';
-const PORTAIS = ['https://kovags.com', 'https://academico.kovags.com'];   // páginas que podem embutir esta e repassar o login
+const PORTAIS = ['https://kovags.com', 'https://akademia.kovags.com', 'https://academico.kovags.com'];   // páginas que podem embutir esta e repassar o login
 window.addEventListener('message', (ev) => {
   if (!PORTAIS.includes(ev.origin) || !ev.data || ev.data.tipo !== 'token-google' || typeof ev.data.token !== 'string') return;
   if (ev.data.token === tokenGoogle) return;
   turmaPreferida = typeof ev.data.turma === 'string' ? ev.data.turma : '';
   aoEntrarGoogle(ev.data.token);
 });
-// o portal pode estar em kovags.com ou em academico.kovags.com; a mensagem só chega ao endereço certo
+// o portal pode estar em kovags.com, akademia.kovags.com ou academico.kovags.com; a mensagem só chega ao endereço certo
 PORTAIS.forEach((o) => { try { if (window.parent !== window) window.parent.postMessage({ tipo: 'executor-pronto' }, o); } catch (e) { /* fora do portal */ } });
 $('turma').addEventListener('change', () => { if (sessaoGoogle && sessaoGoogle.tipo === 'prof') carregarAlunos($('turma').value); });
 faseEntrada('google');
