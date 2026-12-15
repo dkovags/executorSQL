@@ -274,7 +274,7 @@ let BANCO = 'academico';   // banco acadêmico (antes "escola"); enquanto o novo
 // O professor (painel_api.verificar_dono) escolhe entrar no schema docente ou na área de um aluno (acessar_aluno).
 // Atualização automática: o GitHub Pages deixa o navegador guardar a página por até 10 minutos. A página confere
 // versao.txt (sem cache) e, se houver versão nova, recarrega por um endereço novo, que o navegador ainda não guardou.
-const VERSAO = '2026-12-02-01';
+const VERSAO = '2026-12-15-01';
 (async () => {
   try {
     const r = await fetch(`versao.txt?t=${Date.now()}`, { cache: 'no-store' });
@@ -811,7 +811,7 @@ async function aoEntrarGoogle(credencial) {
         carregarAlunos(tp);
         return;
       }
-      avisar(`A conta ${res.email} ainda não está vinculada a uma turma. Abra a Área do aluno (academico.kovags.com/aluno) para cadastrar o seu Gmail, ou fale com o professor.`);
+      avisar(`A conta ${res.email} ainda não está vinculada a uma turma. Abra a Área do aluno (akademia.kovags.com/aluno) para cadastrar o seu Gmail, ou fale com o professor.`);
       faseEntrada('google');
       return;
     }
